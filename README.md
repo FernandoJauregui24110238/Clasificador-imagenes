@@ -10,7 +10,7 @@ Elaborado por: Fernando Jauregui Vazquez | Registro: 24110238 | Grupo: 6E
 | Fotos en total | 90 |
 | Exactitud con las fotos de entrenamiento | 100% |
 | Exactitud con las fotos de validación | 94.44% |
-| Fotos nuevas probadas | 15 (5 por objeto), acertó [X] |
+| Fotos nuevas probadas | 15 (5 por objeto), acertó 15 |
 
 ## ¿De qué trata?
 Quise que una computadora distinguiera tres objetos que uso todos los días. Para lograrlo trabajé en Google Colab y aproveché una red neuronal que ya venía entrenada (MobileNetV2), enseñándole a reconocer solo mis tres objetos.
@@ -31,7 +31,7 @@ De las 18 fotos de validación acertó 17. Con el control y el teclado no tuvo n
 La línea de entrenamiento llegó al 100% y la de validación quedó en 94.44%.
 
 ## Pruebas con fotos que nunca había visto
-Para confirmar que no solo se aprendió las fotos del dataset, le mostré 15 imágenes nuevas, 5 de cada objeto, y acertó [X] de 15.
+Para confirmar que no solo se aprendió las fotos del dataset, le mostré 15 imágenes nuevas, 5 de cada objeto, y acertó 15 de 15.
 
 ### Control
 ![control 1](WhatsApp%20Image%202026-12-08%20at%206.30.46%20PM%20%281%29.jpeg)
