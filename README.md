@@ -1,50 +1,55 @@
-# 📘 README.md: Clasificador de Imágenes de Control, Mouse y Teclado
+# Reconocedor de objetos: Control, mouse y teclado
 
-Este proyecto contiene la implementación y los resultados obtenidos en Google Colab para un sistema de clasificación de imágenes autónomo basado en **Transfer Learning** con la arquitectura **MobileNetV2**.
+Elaborado por: Fernando Jauregui Vazquez | Registro: 24110238 | Grupo: 6E
 
----
+## Resumen rápido
 
-## 📊 Resumen de Datos Clave
+| Dato | Resultado |
+|---|---|
+| Objetos que reconoce | Control, mouse y teclado |
+| Fotos en total | 90 |
+| Exactitud con las fotos de entrenamiento | 100% |
+| Exactitud con las fotos de validación | 94.44% |
+| Fotos nuevas probadas | 15 (5 por objeto), acertó [X] |
 
-| Concepto | Detalle |
-| :--- | :--- |
-| **Clases Entrenadas** | `Control` (Mandos a distancia), `Mouse` (Ratones), `Teclado` |
-| **Número de Fotos Totales** | **90 imágenes** (30 fotos de entrenamiento por clase) |
-| **Exactitud Final de Validación** | **94.44%** (Época 8) |
-| **Exactitud de Entrenamiento** | **100%** |
-| **Cantidad de Fotos de Prueba** | **15 imágenes nuevas** evaluadas |
+## ¿De qué trata?
+Quise que una computadora distinguiera tres objetos que uso todos los días. Para lograrlo trabajé en Google Colab y aproveché una red neuronal que ya venía entrenada (MobileNetV2), enseñándole a reconocer solo mis tres objetos.
 
----
+## ¿Cómo armé mis fotos?
+Tomé 30 fotos de cada objeto con mi celular, cambiando el ángulo, el fondo y la luz. En total fueron 90. El 80% (72 fotos) sirvió para que el modelo aprendiera y el otro 20% (18 fotos) lo guardé para ponerlo a prueba.
 
-## 🛠️ Estructura y Metodología
+## ¿Qué tan bien funcionó?
 
-1. **Conjunto de Datos:** Se recopilaron un total de 90 imágenes capturando diferentes perspectivas, iluminación y fondos para asegurar un correcto aprendizaje.
-2. **División:** Un 80% de los datos se destinaron al entrenamiento del modelo (72 imágenes) y el 20% restante (18 imágenes) se reservó para validar su exactitud final.
-3. **Entrenamiento:** Con solo 8 épocas de entrenamiento utilizando pesos iniciales de ImageNet en MobileNetV2, el modelo convergió de manera óptima.
+### ¿Dónde acertó y dónde falló?
+![Matriz de confusión](Matriz.png)
 
----
+De las 18 fotos de validación acertó 17. Con el control y el teclado no tuvo ningún problema; el único error fue con el mouse.
 
-## 📈 Resultados y Captura de la Matriz de Confusión
+### ¿Cómo fue mejorando?
+![Gráfica de exactitud](Grafica.png)
 
-La evaluación del modelo utilizando el set de validación demostró una gran precisión en la distinción de los periféricos.
+La línea de entrenamiento llegó al 100% y la de validación quedó en 94.44%.
 
-### Matriz de Confusión del Modelo
+## Pruebas con fotos que nunca había visto
+Para confirmar que no solo se aprendió las fotos del dataset, le mostré 15 imágenes nuevas, 5 de cada objeto, y acertó [X] de 15.
 
-![Matriz de Confusión](matriz_confusion.png)
+### Control
+![control 1](WhatsApp%20Image%202026-12-08%20at%206.30.46%20PM%20%281%29.jpeg)
+![control 2](WhatsApp%20Image%202026-12-08%20at%206.30.46%20PM%20%282%29.jpeg)
+![control 3](WhatsApp%20Image%202026-12-08%20at%206.30.46%20PM%20%283%29.jpeg)
+![control 4](WhatsApp%20Image%202026-12-08%20at%206.30.46%20PM%20%284%29.jpeg)
+![control 5](WhatsApp%20Image%202026-12-08%20at%206.30.46%20PM.jpeg)
 
-*   **Análisis:** Las clases `Control` y `Teclado` se clasificaron correctamente en un **100% de los casos**. Únicamente hubo un ligero margen de error en la clase `Mouse` debido a características de bordes circulares similares en entornos de fondo ruidosos, resultando en una exactitud sobresaliente de **94.44%**.
+### Mouse
+![mouse 1](WhatsApp%20Image%202026-12-08%20at%206.31.19%20PM.jpeg)
+![mouse 2](WhatsApp%20Image%202026-12-08%20at%206.31.20%20PM%20%281%29.jpeg)
+![mouse 3](WhatsApp%20Image%202026-12-08%20at%206.31.20%20PM%20%282%29.jpeg)
+![mouse 4](WhatsApp%20Image%202026-12-08%20at%206.31.20%20PM%20%283%29.jpeg)
+![mouse 5](WhatsApp%20Image%202026-12-08%20at%206.31.20%20PM.jpeg)
 
----
-
-## 📸 Pruebas con Fotos Nuevas (15 Imágenes de Prueba)
-
-Para verificar el rendimiento del modelo en entornos del mundo real, se suministraron 15 fotos de prueba ajenas al dataset original. A continuación se detallan las predicciones del modelo:
-
-### Galería de Resultados de las Pruebas
-
-*   **Prueba 1:** ![prueba 1](temp_pruebas/foto_1.jpeg) → **Predicción:** Control/Mouse/Teclado (Confianza %)
-*   **Prueba 2:** ![prueba 2](temp_pruebas/foto_2.jpeg) → **Predicción:** Control/Mouse/Teclado (Confianza %)
-*   **Prueba 3:** ![prueba 3](temp_pruebas/foto_3.jpeg) → **Predicción:** Control/Mouse/Teclado (Confianza %)
-*   **Prueba 4:** ![prueba 4](temp_pruebas/foto_4.jpeg) → **Predicción:** Control/Mouse/Teclado (Confianza %)
-*   **Prueba 5:** ![prueba 5](temp_pruebas/foto_5.jpeg) → **Predicción:** Control/Mouse/Teclado (Confianza %)
-*   **Pruebas 6 a 15:** *(Las fotos evaluadas en el bloque interactivo de predicción se renderizan en tiempo de ejecución con su respectiva etiqueta de clase y porcentaje de confianza)*
+### Teclado
+![teclado 1](WhatsApp%20Image%202026-12-08%20at%206.31.54%20PM%20%281%29.jpeg)
+![teclado 2](WhatsApp%20Image%202026-12-08%20at%206.31.54%20PM%20%282%29.jpeg)
+![teclado 3](WhatsApp%20Image%202026-12-08%20at%206.31.54%20PM%20%283%29.jpeg)
+![teclado 4](WhatsApp%20Image%202026-12-08%20at%206.31.54%20PM%20%284%29.jpeg)
+![teclado 5](WhatsApp%20Image%202026-12-08%20at%206.31.54%20PM.jpeg)
